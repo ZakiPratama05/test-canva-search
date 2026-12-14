@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Canva Search</title>
+<style>
+*{box-sizing:border-box}body{font:16px Arial,sans-serif;margin:0;padding:24px;background:#f5efe9;color:#684733}main{max-width:720px;margin:auto}h1{font-size:24px}input{width:100%;padding:12px;border:1px solid #b78b72;border-radius:8px;font:inherit;color:inherit;background:white}article{background:white;padding:15px;margin-top:10px;border-radius:8px;line-height:1.6}small{display:block;margin-top:12px}
+</style>
+</head>
+<body><main><h1>Test Canva Search Bar</h1><label for="q">Cari produk atau Lab No.</label><input id="q" type="search" placeholder="Contoh: LAB-002" autocomplete="off"><small id="count" aria-live="polite"></small><section id="results"></section><small>Data dummy untuk pengujian embed Canva.</small></main>
+<script>
+const data=[['Produk A','LAB-001','Januari 2026'],['Produk B','LAB-002','Februari 2026'],['Produk C','LAB-003','Maret 2026']];
+const q=document.querySelector('#q'),results=document.querySelector('#results'),count=document.querySelector('#count');
+function search(){const found=data.filter(row=>row.join(' ').toLowerCase().includes(q.value.trim().toLowerCase()));count.textContent=found.length+' data ditemukan';results.replaceChildren();for(const [name,lab,period] of found){const item=document.createElement('article');const title=document.createElement('strong');title.textContent=name;item.append(title,document.createElement('br'),document.createTextNode('Lab No: '+lab),document.createElement('br'),document.createTextNode('Periode Mixing: '+period));results.append(item)}if(!found.length)results.textContent='Data tidak ditemukan.';}
+q.addEventListener('input',search);search();
+</script></body></html>
